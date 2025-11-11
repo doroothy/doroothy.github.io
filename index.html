@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Welcome</title>
+  <style>
+    :root {
+      --bg: #0f172a;         /* slate-900 */
+      --card: #111827;       /* gray-900 */
+      --text: #e5e7eb;       /* gray-200 */
+      --muted: #9ca3af;      /* gray-400 */
+      --accent: #38bdf8;     /* sky-400 */
+      --accent-strong: #0ea5e9; /* sky-500 */
+      --ring: rgba(34, 211, 238, 0.35);
+      --shadow: rgba(2, 6, 23, 0.6);
+      --divider: rgba(148, 163, 184, 0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;         /* slate-50 */
+        --card: #ffffff;
+        --text: #0f172a;       /* slate-900 */
+        --muted: #475569;      /* slate-600 */
+        --accent: #0ea5e9;     /* sky-500 */
+        --accent-strong: #0284c7; /* sky-600 */
+        --ring: rgba(14, 165, 233, 0.35);
+        --shadow: rgba(2, 6, 23, 0.08);
+        --divider: rgba(2, 6, 23, 0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 80% -20%, rgba(34,211,238,0.15), transparent 60%),
+                  radial-gradient(1000px 500px at -20% 120%, rgba(14,165,233,0.12), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: grid;
+      place-items: start center;
+      padding: 24px;
+    }
+    /* Subtle weather layers */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(14,165,233,0.25), rgba(56,189,248,0.12) 40%, transparent 70%);
+      pointer-events: none;
+    }
+    .rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(180deg, rgba(2,132,199,0.06) 2px, transparent 2px),
+        linear-gradient(180deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-size: 3px 18px, 2px 12px;
+      background-repeat: repeat;
+      animation: rainFall 18s linear infinite;
+      z-index: 0;
+    }
+    .clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(300px 120px at 20% 15%, rgba(255,255,255,0.18), transparent 60%) no-repeat,
+        radial-gradient(240px 100px at 70% 10%, rgba(255,255,255,0.14), transparent 60%) no-repeat,
+        radial-gradient(260px 110px at 40% 25%, rgba(255,255,255,0.12), transparent 60%) no-repeat;
+      animation: cloudDrift 60s linear infinite alternate;
+    }
+    @keyframes rainFall {
+      0% { background-position: 0 -200px, 0 -120px; }
+      100% { background-position: 0 0, 0 0; }
+    }
+    @keyframes cloudDrift {
+      0% { background-position: 0 0, 0 0, 0 0; }
+      100% { background-position: 40px 12px, -30px 8px, 20px 16px; }
+    }
+    .card {
+      width: 100%;
+      max-width: 860px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0)) , var(--card);
+      border: 1px solid var(--divider);
+      border-radius: 16px;
+      box-shadow: 0 15px 50px -20px var(--shadow), 0 8px 20px -12px var(--shadow);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      pointer-events: none;
+      background:
+        radial-gradient(600px 200px at 10% 0%, rgba(34,211,238,0.15), transparent 60%) no-repeat,
+        radial-gradient(500px 200px at 90% 100%, rgba(14,165,233,0.15), transparent 60%) no-repeat;
+      mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+      padding: 1px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--divider);
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent-strong)) no-repeat;
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(28px, 6vw, 48px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: clamp(16px, 2.4vw, 18px);
+      max-width: 60ch;
+    }
+    .subheading {
+      margin: 28px 0 10px;
+      font-size: clamp(18px, 2.6vw, 22px);
+      letter-spacing: -0.01em;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--divider);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0));
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease, box-shadow 120ms ease, color 120ms ease;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px -12px var(--ring);
+      color: #fff;
+    }
+    .btn.primary {
+      background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+      border-color: transparent;
+      color: #001018;
+      box-shadow: 0 12px 22px -10px var(--ring);
+    }
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 28px -12px var(--ring);
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .stat {
+      padding: 14px 16px;
+      border: 1px dashed var(--divider);
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+    }
+    .stat .label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .stat .value {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 28px 22px; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="clouds"></div>
+  <main class="card" role="main" aria-labelledby="welcome-title">
+    <span class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      Weather & Climate Dashboard
+    </span>
+    <h1 id="welcome-title">Weather and Climate Insights</h1>
+    <p class="lead">
+      Explore precipitation, dry spells, and temperature trends through three concise, responsive visualizations—rendered with Vega‑Lite, all in a single HTML file.
+    </p>
+
+    <div class="actions">
+      <a class="btn primary" href="#precipitation">Precipitation</a>
+      <a class="btn" href="#dry-days">Dry Days</a>
+      <a class="btn" href="#temperature">Temperature</a>
+    </div>
+
+    <section class="meta" aria-label="Quick facts">
+      <div class="stat">
+        <div class="label">File</div>
+        <div class="value">index.html</div>
+      </div>
+      <div class="stat">
+        <div class="label">CSS</div>
+        <div class="value">Embedded</div>
+      </div>
+      <div class="stat">
+        <div class="label">Responsive</div>
+        <div class="value">Yes</div>
+      </div>
+    </section>
+
+    <h2 class="subheading" id="precipitation">Precipitation Volume by Country</h2>
+    <div id="bar-chart" style="margin-top: 12px;"></div>
+
+    <h2 class="subheading" id="dry-days">Consecutive Dry Days by Country</h2>
+    <div id="dry-days-chart" style="margin-top: 12px;"></div>
+
+    <h2 class="subheading" id="temperature">Country Comparison: Average Max Temperature</h2>
+    <div id="temp-chart" style="margin-top: 12px;"></div>
+
+    <footer>
+      Built with ❤️ • Edit this text in <strong>index.html</strong>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <script>
+    const chartSpec = {
+      $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+      title: "Annual Precipitation by Country (2022)",
+      description: "Long-term average annual precipitation in volume",
+      width: 600,
+      height: 400,
+      data: {
+        values: [
+          { country: "Brazil", code: "BRA", precipitation: 15200000000000 },
+          { country: "Russia", code: "RUS", precipitation: 7900000000000 },
+          { country: "United States", code: "USA", precipitation: 7500000000000 },
+          { country: "Canada", code: "CAN", precipitation: 5300000000000 },
+          { country: "China", code: "CHN", precipitation: 6000000000000 },
+          { country: "Indonesia", code: "IDN", precipitation: 2800000000000 },
+          { country: "India", code: "IND", precipitation: 3900000000000 },
+          { country: "Australia", code: "AUS", precipitation: 3700000000000 }
+        ]
+      },
+      mark: { type: "bar", color: "#4682b4" },
+      encoding: {
+        x: { field: "country", type: "nominal", title: "Country", axis: { labelAngle: -45 } },
+        y: { field: "precipitation", type: "quantitative", title: "Precipitation (cubic meters/year)" },
+        tooltip: [
+          { field: "country", type: "nominal", title: "Country" },
+          { field: "code", type: "nominal", title: "Code" },
+          { field: "precipitation", type: "quantitative", title: "Precipitation", format: "," }
+        ]
+      },
+      config: { background: null, view: { stroke: "transparent" } }
+    };
+    vegaEmbed("#bar-chart", chartSpec, { actions: false });
+    const drySpec = {
+      $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+      title: "Consecutive Dry Days by Country (2022)",
+      description: "Maximum number of consecutive days with precipitation < 1mm",
+      width: 700,
+      height: 450,
+      data: {
+        values: [
+          { country: "Egypt", code: "EGY", dry_days: 365, region: "Africa" },
+          { country: "Saudi Arabia", code: "SAU", dry_days: 350, region: "Middle East" },
+          { country: "Libya", code: "LBY", dry_days: 340, region: "Africa" },
+          { country: "UAE", code: "ARE", dry_days: 330, region: "Middle East" },
+          { country: "Australia", code: "AUS", dry_days: 180, region: "Oceania" },
+          { country: "South Africa", code: "ZAF", dry_days: 120, region: "Africa" },
+          { country: "Spain", code: "ESP", dry_days: 90, region: "Europe" },
+          { country: "United States", code: "USA", dry_days: 75, region: "Americas" },
+          { country: "China", code: "CHN", dry_days: 60, region: "Asia" },
+          { country: "Brazil", code: "BRA", dry_days: 45, region: "Americas" },
+          { country: "United Kingdom", code: "GBR", dry_days: 25, region: "Europe" },
+          { country: "India", code: "IND", dry_days: 30, region: "Asia" }
+        ]
+      },
+      mark: { type: "bar", tooltip: true },
+      encoding: {
+        x: {
+          field: "country",
+          type: "nominal",
+          title: "Country",
+          axis: { labelAngle: -45 },
+          sort: "-y"
+        },
+        y: {
+          field: "dry_days",
+          type: "quantitative",
+          title: "Consecutive Dry Days"
+        },
+        color: {
+          field: "dry_days",
+          type: "quantitative",
+          scale: { scheme: "oranges" },
+          legend: { title: "Days" }
+        },
+        tooltip: [
+          { field: "country", type: "nominal", title: "Country" },
+          { field: "code", type: "nominal", title: "Code" },
+          { field: "dry_days", type: "quantitative", title: "Consecutive Dry Days" },
+          { field: "region", type: "nominal", title: "Region" }
+        ]
+      }
+    };
+    vegaEmbed("#dry-days-chart", drySpec, { actions: false });
+    const tempSpec = {
+      $schema: "https://vega.github.io/schema/vega-lite/v5.json",
+      title: "Country Comparison: Average Maximum Temperature (°C)",
+      width: 800,
+      height: 400,
+      data: {
+        values: [
+          { country_name: "United States", year: "2000-01-01", value: 22.1 },
+          { country_name: "United States", year: "2005-01-01", value: 22.4 },
+          { country_name: "United States", year: "2010-01-01", value: 22.8 },
+          { country_name: "United States", year: "2015-01-01", value: 23.2 },
+          { country_name: "United States", year: "2020-01-01", value: 23.4 },
+          { country_name: "China", year: "2000-01-01", value: 24.3 },
+          { country_name: "China", year: "2005-01-01", value: 24.6 },
+          { country_name: "China", year: "2010-01-01", value: 24.9 },
+          { country_name: "China", year: "2015-01-01", value: 25.3 },
+          { country_name: "China", year: "2020-01-01", value: 25.6 },
+          { country_name: "India", year: "2000-01-01", value: 30.4 },
+          { country_name: "India", year: "2005-01-01", value: 30.7 },
+          { country_name: "India", year: "2010-01-01", value: 31.0 },
+          { country_name: "India", year: "2015-01-01", value: 31.3 },
+          { country_name: "India", year: "2020-01-01", value: 31.6 },
+          { country_name: "Brazil", year: "2000-01-01", value: 29.2 },
+          { country_name: "Brazil", year: "2005-01-01", value: 29.5 },
+          { country_name: "Brazil", year: "2010-01-01", value: 29.7 },
+          { country_name: "Brazil", year: "2015-01-01", value: 30.0 },
+          { country_name: "Brazil", year: "2020-01-01", value: 30.2 },
+          { country_name: "Germany", year: "2000-01-01", value: 20.2 },
+          { country_name: "Germany", year: "2005-01-01", value: 20.5 },
+          { country_name: "Germany", year: "2010-01-01", value: 20.8 },
+          { country_name: "Germany", year: "2015-01-01", value: 21.0 },
+          { country_name: "Germany", year: "2020-01-01", value: 21.3 },
+          { country_name: "United Kingdom", year: "2000-01-01", value: 19.4 },
+          { country_name: "United Kingdom", year: "2005-01-01", value: 19.7 },
+          { country_name: "United Kingdom", year: "2010-01-01", value: 19.9 },
+          { country_name: "United Kingdom", year: "2015-01-01", value: 20.2 },
+          { country_name: "United Kingdom", year: "2020-01-01", value: 20.5 },
+          { country_name: "Japan", year: "2000-01-01", value: 25.1 },
+          { country_name: "Japan", year: "2005-01-01", value: 25.3 },
+          { country_name: "Japan", year: "2010-01-01", value: 25.6 },
+          { country_name: "Japan", year: "2015-01-01", value: 25.9 },
+          { country_name: "Japan", year: "2020-01-01", value: 26.1 },
+          { country_name: "Australia", year: "2000-01-01", value: 28.0 },
+          { country_name: "Australia", year: "2005-01-01", value: 28.4 },
+          { country_name: "Australia", year: "2010-01-01", value: 28.6 },
+          { country_name: "Australia", year: "2015-01-01", value: 28.9 },
+          { country_name: "Australia", year: "2020-01-01", value: 29.1 },
+          { country_name: "South Africa", year: "2000-01-01", value: 27.2 },
+          { country_name: "South Africa", year: "2005-01-01", value: 27.4 },
+          { country_name: "South Africa", year: "2010-01-01", value: 27.6 },
+          { country_name: "South Africa", year: "2015-01-01", value: 27.9 },
+          { country_name: "South Africa", year: "2020-01-01", value: 28.1 },
+          { country_name: "Canada", year: "2000-01-01", value: 18.0 },
+          { country_name: "Canada", year: "2005-01-01", value: 18.3 },
+          { country_name: "Canada", year: "2010-01-01", value: 18.6 },
+          { country_name: "Canada", year: "2015-01-01", value: 18.8 },
+          { country_name: "Canada", year: "2020-01-01", value: 19.1 }
+        ]
+      },
+      transform: [
+        { filter: "isValid(datum.value)" }
+      ],
+      params: [
+        {
+          name: "country_selector",
+          value: "United States",
+          bind: {
+            input: "select",
+            options: [
+              "United States", "China", "India", "Brazil", "Germany",
+              "United Kingdom", "Japan", "Australia", "South Africa", "Canada"
+            ],
+            name: "Select country: "
+          }
+        }
+      ],
+      layer: [
+        {
+          transform: [{ filter: "datum.country_name == country_selector" }],
+          mark: "line",
+          encoding: {
+            x: { field: "year", type: "temporal", title: "Year", axis: { format: "%Y" } },
+            y: { field: "value", type: "quantitative", title: "Average Maximum Temperature (°C)", scale: { zero: false } },
+            color: { field: "country_name", type: "nominal", title: "Country", scale: { scheme: "category10" } },
+            strokeDash: { field: "country_name", type: "nominal", legend: null }
+          }
+        },
+        {
+          transform: [{ filter: "datum.country_name == country_selector" }],
+          mark: { type: "point", filled: true, size: 40 },
+          encoding: {
+            x: { field: "year", type: "temporal" },
+            y: { field: "value", type: "quantitative" },
+            color: { field: "country_name", type: "nominal" },
+            tooltip: [
+              { field: "country_name", type: "nominal", title: "Country" },
+              { field: "year", type: "temporal", title: "Year", format: "%Y" },
+              { field: "value", type: "quantitative", title: "Max Temp (°C)", format: ".1f" }
+            ]
+          }
+        }
+      ],
+      config: { view: { stroke: "transparent" }, background: null }
+    };
+    vegaEmbed("#temp-chart", tempSpec, { actions: false });
+  </script>
+</body>
+</html>
+
